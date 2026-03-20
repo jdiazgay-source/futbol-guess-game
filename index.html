@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duelo de Tronos: Fútbol Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="pantalla-seleccion">
+        <div class="modal-content">
+            <h2>Seleccioná tu jugador</h2>
+            <p>Elegí al futbolista que la IA intentará adivinar. ¡No se lo digas!</p>
+            <div id="opciones-seleccion"></div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <header>
+            <h1>GUESS THE PLAYER <small>PRO</small></h1>
+            <p id="turno-display">Cargando duelo...</p>
+        </header>
+
+        <section id="tablero"></section>
+
+        <section id="interfaz-juego">
+            <div id="chat">
+                <div id="historial-preguntas"></div>
+            </div>
+
+            <div id="controles">
+                <div id="tu-turno">
+                    <div class="control-group">
+                        <label style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 5px;">TU
+                            MOVIMIENTO</label>
+                        <select id="select-pregunta">
+                            <option value="">-- Elige una pregunta estratégica --</option>
+
+                            <optgroup label="🌍 Continente y Origen">
+                                <option value="continente:Europa">¿Es Europeo?</option>
+                                <option value="continente:Sudamerica">¿Es Sudamericano?</option>
+                                <option value="continente:Africa">¿Es Africano?</option>
+                                <option value="continente:Asia">¿Es Asiático?</option>
+                                <option value="continente:Norteamerica">¿Es de Norte/Centro América?</option>
+                                <option value="pais:Argentina">¿Es Argentino?</option>
+                                <option value="pais:Brasil">¿Es Brasileño?</option>
+                                <option value="pais:España">¿Es Español?</option>
+                            </optgroup>
+
+                            <optgroup label="💈 Apariencia Física">
+                                <option value="peloLargo:true">¿Tiene el pelo largo (o lo usaba así)?</option>
+                            </optgroup>
+
+                            <optgroup label="⚽ Posición y Estilo">
+                                <option value="posicion:Arquero">¿Es Arquero?</option>
+                                <option value="posicion:Defensa">¿Es Defensa?</option>
+                                <option value="posicion:Mediocampista">¿Es Mediocampista?</option>
+                                <option value="posicion:Delantero">¿Es Delantero?</option>
+                                <option value="zurdo:true">¿Es Zurdo?</option>
+                            </optgroup>
+
+                            <optgroup label="🏆 Logros y Estatus">
+                                <option value="estaRetirado:true">¿Está Retirado (Leyenda)?</option>
+                                <option value="estaRetirado:false">¿Sigue en Activo?</option>
+                                <option value="ganoMundial:true">¿Ganó un Mundial?</option>
+                                <option value="balonDeOro:true">¿Ganó el Balón de Oro?</option>
+                            </optgroup>
+
+                            <optgroup label="🏢 Ligas (Si sigue activo)">
+                                <option value="liga:España">¿Juega en España?</option>
+                                <option value="liga:Inglaterra">¿Juega en Inglaterra?</option>
+                                <option value="liga:Italia">¿Juega en Italia?</option>
+                                <option value="liga:Arabia">¿Juega en Arabia?</option>
+                                <option value="liga:MLS">¿Juega en la MLS (EE.UU)?</option>
+                            </optgroup>
+                        </select>
+                        <button id="btn-preguntar">Enviar Pregunta</button>
+                    </div>
+
+                    <hr>
+
+                    <div class="control-group">
+                        <label style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 5px;">¿LO
+                            TIENES?</label>
+                        <select id="select-adivinar">
+                            <option value="">-- ¿Quién es? --</option>
+                        </select>
+                        <button id="btn-adivinar">¡ADIVINAR!</button>
+                    </div>
+                </div>
+
+                <div id="respuesta-ia" style="display:none;">
+                    <p style="color: var(--gold); font-weight: 700; margin-bottom: 10px;">IA PREGUNTA:</p>
+                    <p id="pregunta-de-ia" style="font-size: 1.2rem; min-height: 3em;"></p>
+                    <div class="botones-si-no">
+                        <button id="btn-ia-si">SÍ</button>
+                        <button id="btn-ia-no">NO</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
